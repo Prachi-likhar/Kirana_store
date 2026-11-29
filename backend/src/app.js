@@ -15,6 +15,14 @@ import supplierRoutes from './modules/suppliers/routes.js';
 import purchaseRoutes from './modules/purchases/routes.js';
 import saleRoutes from './modules/sales/routes.js';
 import expenseRoutes from './modules/expenses/routes.js';
+import employeeRoutes from './modules/employees/routes.js';
+import attendanceRoutes from './modules/attendance/routes.js';
+import leaveRoutes from './modules/leave/routes.js';
+import payrollRoutes from './modules/payroll/routes.js';
+import financeRoutes from './modules/finance/routes.js';
+import insightRoutes from './modules/insights/routes.js';
+import settingRoutes from './modules/settings/routes.js';
+import notificationRoutes from './modules/notifications/routes.js';
 
 export function createApp() {
   const app = express();
@@ -50,6 +58,14 @@ export function createApp() {
   app.use('/api/v1', purchaseRoutes);
   app.use('/api/v1', saleRoutes);
   app.use('/api/v1', expenseRoutes);
+  app.use('/api/v1', employeeRoutes);
+  app.use('/api/v1', attendanceRoutes);
+  app.use('/api/v1', leaveRoutes);
+  app.use('/api/v1', payrollRoutes);
+  app.use('/api/v1', financeRoutes);
+  app.use('/api/v1', insightRoutes);
+  app.use('/api/v1', settingRoutes);
+  app.use('/api/v1', notificationRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({
