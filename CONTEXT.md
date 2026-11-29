@@ -1,0 +1,39 @@
+# Project Context & Progress Log
+
+## Repository Overview
+- **Project Name:** Kirana Store
+- **Description:** Mobile-first voice assistant + web dashboard for kirana (retail grocery) shop owners and employees in India (supporting bilingual Hindi/English voice input, Khata ledger, inventory, payroll, and financial tracking).
+- **GitHub Repository:** `https://github.com/Prachi-likhar/Kirana_store.git`
+- **Default Branch:** `main`
+
+---
+
+## Operating Protocol: Automated Step Tracking & Direct Push
+1. **Context Tracking:** Every modification, addition, or completed step is documented in this `CONTEXT.md` file under the [Activity Log](#activity-log).
+2. **Immediate Push:** Following each completed step:
+   - Update `CONTEXT.md` with:
+     - Exact timestamp
+     - Step description
+     - Modified/Created files
+     - Current state
+   - Stage changes (`git add .`)
+   - Commit with a descriptive message (`git commit -m "..."`)
+   - Push directly to GitHub (`git push origin main`)
+
+---
+
+## Current Status & Roadmap
+- [x] **Repository Cloned & Explored:** Instruction pack containing backend, web frontend, and mobile app specifications extracted and verified.
+- [x] **Context & Push Protocol Initialized:** `CONTEXT.md` created to track all changes, and direct-push workflow enabled.
+- [ ] **Backend Scaffolding & Setup:** Initialize Node.js 20 LTS, Express, PostgreSQL, Knex migrations, and Docker Compose.
+- [ ] **Core Business Modules:** Inventory, Khata (Udhar ledger), Employees/Payroll, Expenses, Voice STT/TTS pipeline, and AI Insights.
+- [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
+
+---
+
+## Activity Log
+
+| Date & Time | Step / Task | Files Changed / Created | Summary of Work Done |
+| :--- | :--- | :--- | :--- |
+| 2026-11-29 13:21 (IST) | Initialized Context & Step-Push Protocol | `CONTEXT.md` | Created project context log to record all changes and enforce direct git pushing to GitHub after every step. |
+
