@@ -31,7 +31,8 @@
 - [x] **Backend Scaffolding & Setup (P0–P1):** Completed STT/LLM web research, `docs/ARCHITECTURE.md`, folder tree, `package.json`, `knexfile.js`, `eslint.config.js`, and `.env.example`.
 - [x] **Database Migrations & Core Libs (P2–P3):** Created migrations `001`–`011` and core libs (`money`, `qty`, `dates`, `text`, `errors`, `audit`, `idempotency`, `businessProfiles`) with passing unit tests.
 - [x] **Auth, Tenancy & RBAC (P4):** Implemented Express app pipeline, JWT auth with refresh-token rotation/reuse detection, `permissions.js`, and tenant isolation middleware.
-- [ ] **Core Business Modules (P5–P7):** Inventory, Khata (Udhar ledger), Purchases, Sales, Expenses, Employees/Payroll, Finance & Insights.
+- [x] **Core Commerce & Ledger Modules (P5):** Implemented Products (with fuzzy search & aliases), Stock (weighted-avg cost, negative-stock guard), Customers & Khata (udhar/repayments/overdue), Suppliers, Purchases, Sales (atomic stock/COGS + reversals), and Expenses.
+- [ ] **HR, Payroll, Finance & Voice (P6–P8):** Employees/Attendance/Leave/Payroll, Finance/Insights/Alerts, and Voice STT/NLU pipeline.
 - [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
 
 ---
@@ -45,4 +46,5 @@
 | 2026-11-29 13:34 (IST) | Generalized Architecture for All Business Verticals | `backend/docs/research/decisions.md`, `backend/docs/ASSUMPTIONS.md`, `backend/spec/00-overview.md`, `backend/spec/02-database.md`, `CONTEXT.md` | Configured multi-vertical architecture with `business_type` profiles to serve any business type (retail, wholesale, pharmacy, electronics, apparel, services, etc.). |
 | 2026-11-29 13:44 (IST) | Installed & Integrated ECC Framework | `.agent/rules/`, `.agent/skills/tdd-workflow/`, `.agent/skills/verification-loop/`, `.gitignore`, `CONTEXT.md` | Cloned and installed ECC (Everything Claude Code) framework; integrated engineering rules (TDD, security, coding style, testing) and skills into Kirana_store. |
 | 2026-11-29 13:55 (IST) | Completed Backend Phases P0–P4 | `backend/package.json`, `backend/migrations/001..011`, `backend/src/config/*`, `backend/src/db/*`, `backend/src/lib/*`, `backend/src/middleware/*`, `backend/src/modules/auth/*`, `backend/tests/unit/*`, `backend/docs/ARCHITECTURE.md`, `backend/docs/PROGRESS.md` | Researched STT/LLM providers, scaffolded backend, created all 11 PostgreSQL migrations, implemented core libs + Auth/RBAC/Tenancy, and verified with unit tests & ESLint. |
+| 2026-11-29 14:01 (IST) | Completed Backend Phase P5 | `backend/src/lib/pagination.js`, `backend/src/modules/{products,stock,customers,khata,suppliers,purchases,sales,expenses}/*`, `backend/src/app.js`, `backend/tests/unit/pagination.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented full commerce, inventory, Khata/supplier ledgers, weighted-avg COGS sales & reversals; verified 22/22 unit tests & ESLint. |
 

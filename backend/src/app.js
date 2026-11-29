@@ -7,6 +7,14 @@ import { requestIdMiddleware } from './middleware/requestId.js';
 import { apiRateLimiter } from './middleware/rateLimit.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/routes.js';
+import productRoutes from './modules/products/routes.js';
+import stockRoutes from './modules/stock/routes.js';
+import customerRoutes from './modules/customers/routes.js';
+import khataRoutes from './modules/khata/routes.js';
+import supplierRoutes from './modules/suppliers/routes.js';
+import purchaseRoutes from './modules/purchases/routes.js';
+import saleRoutes from './modules/sales/routes.js';
+import expenseRoutes from './modules/expenses/routes.js';
 
 export function createApp() {
   const app = express();
@@ -34,6 +42,14 @@ export function createApp() {
   });
 
   app.use('/api/v1', authRoutes);
+  app.use('/api/v1', productRoutes);
+  app.use('/api/v1', stockRoutes);
+  app.use('/api/v1', customerRoutes);
+  app.use('/api/v1', khataRoutes);
+  app.use('/api/v1', supplierRoutes);
+  app.use('/api/v1', purchaseRoutes);
+  app.use('/api/v1', saleRoutes);
+  app.use('/api/v1', expenseRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({
