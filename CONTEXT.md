@@ -35,7 +35,7 @@
 - [x] **HR, Payroll, Finance & Insights (P6–P7):** Implemented Employees, Attendance, Leave, Payroll (monthly/daily breakdown & FIFO advance recovery), Finance (P&L/receivables/payables/cashflow), Insights (reorder/movers/30-day forecast), Settings, and Notifications.
 - [x] **Voice Pipeline, Seed & Docker (P8–P10):** Implemented Whisper/Sarvam STT, Anthropic JSON interpreter, entity/date resolver, confirm/undo executor, i18n templates, seed script, Dockerfile, and Docker Compose.
 - [x] **Web Frontend (`frontend/web`):** Implemented Vite + React 18 + TypeScript PWA with 8 Indian language locales (Hindi default), multi-business registration, VoiceBar (mic + confirm/undo), Dashboard, Inventory, Khata, Finance P&L chart, Settings, and Employee Home.
-- [ ] **Mobile App (`frontend/app`):** React Native Android application.
+- [x] **Mobile App (`frontend/app`):** Implemented Expo + React Native + TypeScript Android-first app with Expo Router, `expo-audio`, `expo-speech`, `expo-secure-store`, 8 matching locales, FloatingMic, Owner tabs, and Employee Home.
 - [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
 
 ---
@@ -53,4 +53,5 @@
 | 2026-11-29 14:05 (IST) | Completed Backend Phases P6–P7 | `backend/src/modules/{employees,attendance,leave,payroll,finance,insights,settings,notifications}/*`, `backend/src/app.js`, `backend/tests/unit/{payroll,finance}.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented HR/Payroll, Finance P&L/Cashflow, Insights, Settings, Notifications & Employee `/me/*` self-service; verified 25/25 unit tests & ESLint. |
 | 2026-11-29 14:12 (IST) | Completed Backend Phases P8–P10 | `backend/src/modules/voice/*`, `backend/seeds/01_shop.js`, `backend/Dockerfile`, `backend/docker-compose.yml`, `backend/README.md`, `backend/tests/unit/voice.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented full Voice STT/LLM/NLU/Confirm/Undo pipeline, seed script, Docker Compose setup; verified 30/30 unit tests & ESLint; backend contract frozen. |
 | 2026-11-29 14:18 (IST) | Completed Web Frontend (`frontend/web`) | `frontend/web/package.json`, `frontend/web/src/*`, `frontend/web/tests/unit/locales.test.js`, `frontend/web/Dockerfile`, `frontend/web/nginx.conf`, `frontend/web/README.md`, `CONTEXT.md` | Built React 18 + TS + Tailwind PWA with 8 Indian locales, VoiceBar mic/confirm/undo, Dashboard, Inventory, Khata, Finance Recharts, Settings & Employee Home; verified `tsc --noEmit` & locale tests. |
+| 2026-11-29 14:22 (IST) | Completed Mobile App (`frontend/app`) | `frontend/app/package.json`, `frontend/app/app.config.ts`, `frontend/app/eas.json`, `frontend/app/src/*`, `frontend/app/__tests__/locales.test.js`, `frontend/app/README.md`, `CONTEXT.md` | Built Expo React Native TypeScript app with `expo-router`, `expo-audio`, `expo-speech`, `expo-secure-store`, 8 matching locales, FloatingMic, Owner & Employee screens; verified `tsc --noEmit` & i18n parity tests. |
 

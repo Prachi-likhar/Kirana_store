@@ -1,0 +1,36 @@
+{
+  "appTitle": "Vyapar Voice",
+  "nav": {
+    "dashboard": "Dashboard",
+    "inventory": "Stock",
+    "sales": "Bikri",
+    "khata": "Khata",
+    "finance": "Hisaab",
+    "employees": "Staff",
+    "settings": "Settings",
+    "assistant": "Assistant"
+  },
+  "auth": {
+    "login": "Login Karein",
+    "register": "Naya Business Register Karein",
+    "phone": "Mobile Number",
+    "pin": "PIN (4-6 digits)",
+    "shopName": "Shop / Business Name",
+    "ownerName": "Owner Name",
+    "businessType": "Business Type"
+  },
+  "voice": {
+    "tapToSpeak": "Bolne ke liye dabayein",
+    "listening": "Sun raha hoon...",
+    "confirm": "Haan, Confirm Karein",
+    "cancel": "Cancel",
+    "undo": "Undo Karein",
+    "typeCommand": "Yahan type karein ya mic dabayein..."
+  },
+  "common": {
+    "save": "Save Karein",
+    "loading": "Load ho raha hai...",
+    "noData": "Koi data nahi mila",
+    "logout": "Logout"
+  }
+}
