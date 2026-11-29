@@ -1,0 +1,9 @@
+{
+  "confirm_prompt": "{summary}. Shall I proceed?",
+  "executed_ok": "Done. {summary}",
+  "undone_ok": "Action has been undone.",
+  "cancelled_ok": "Cancelled.",
+  "low_confidence": "Could not understand clearly. Please repeat or type.",
+  "clarify_needed": "Please select the right option.",
+  "employee_restricted": "Sorry, this action is restricted to the shop owner."
+}

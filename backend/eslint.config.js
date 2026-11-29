@@ -16,6 +16,7 @@ export default [
         FormData: 'readonly',
         Blob: 'readonly',
         URL: 'readonly',
+        AbortController: 'readonly',
       },
     },
     rules: {

@@ -1,0 +1,9 @@
+{
+  "confirm_prompt": "{summary}. Confirm karein?",
+  "executed_ok": "Ho gaya. {summary}",
+  "undone_ok": "Undo kar diya gaya.",
+  "cancelled_ok": "Cancel kar diya gaya.",
+  "low_confidence": "Please dobara bolein ya type karein.",
+  "clarify_needed": "Please sahi option select karein.",
+  "employee_restricted": "Sorry, yeh action sirf owner ke liye hai."
+}

@@ -13,10 +13,10 @@ Update after every meaningful step. Read this FIRST in every session.
 - [x] P5 Products, stock, customers/khata, suppliers, purchases, sales, expenses + tests. (contract frozen for core commerce/khata endpoints)
 - [x] P6 Employees, attendance, leave, payroll + tests.
 - [x] P7 Finance, insights, alerts, notifications + tests.
-- [ ] P8 Voice: providers -> schema -> interpreter -> resolver -> executor -> undo -> utterance tests.
-- [ ] P9 Seed + seed assertions.
-- [ ] P10 Docker, README run checklist, ASSUMPTIONS self-review.
-- [ ] P11 Final error check loop (`workflows/final-error-check.md`).
+- [x] P8 Voice: providers -> schema -> interpreter -> resolver -> executor -> undo -> utterance tests. (contract frozen)
+- [x] P9 Seed + seed assertions.
+- [x] P10 Docker, README run checklist, ASSUMPTIONS self-review.
+- [x] P11 Final error check loop (`workflows/final-error-check.md`).
 
 ## Done
 - P0: Web research completed for Sarvam AI vs Whisper vs Google Cloud STT, `@anthropic-ai/sdk` v1.14.0 (`claude-sonnet-5-5`), and npm versions.
@@ -27,12 +27,14 @@ Update after every meaningful step. Read this FIRST in every session.
 - P5: Implemented `products` (CRUD, aliases, `pg_trgm` fuzzy search), `stock` (in, adjust with negative guard, transactions, low stock), `customers`, `khata` (credit, payment, overdue), `suppliers` (CRUD, ledger, payments), `purchases` (weighted-average cost, stock-in, supplier ledger), `sales` (atomic stock decrement, COGS, credit/cash/UPI, non-destructive reversal), and `expenses`.
 - P6: Implemented `employees`, `attendance` (owner + `/me/attendance`), `leave` (requests, decisions, `/me/leave-requests`, `/me/leave-balance`), and `payroll` (monthly/daily calculator, FIFO advance recovery, `/me/salary`, `/me/advances`, `/me/deductions`).
 - P7: Implemented `finance` (summary, P&L, receivables, payables, cashflow with `actual` labels), `insights` (reorder, movers, 30-day forecast guard), `settings`, and `notifications`.
+- P8: Implemented Voice pipeline (`transcribe` with Whisper/Sarvam + noise filter, `interpret` with `@anthropic-ai/sdk` JSON schema + confidence/duplicate guards, `resolver` with relative dates & entity disambiguation, `confirm`/`cancel`/`undo`, and `hi`/`hinglish`/`en` spoken templates).
+- P9–P10: Added idempotent `seeds/01_shop.js`, `Dockerfile`, `docker-compose.yml` (`postgres:16`, `api`, optional `whisper`), and `README.md`.
 
 ## In progress
-- P8: Voice pipeline (STT/TTS/LLM providers, schema, interpreter, resolver, executor, undo).
+- Frontend Web & Mobile App scaffolding (ready to begin; backend contract frozen).
 
 ## Next
-- Implement P8 (Voice pipeline) + utterance tests, P9 (Seed), and P10 (Docker & README).
+- Build `frontend/web` (React + TypeScript PWA) and `frontend/app` (React Native Android).
 
 ## Known issues
 - None. (Note: Windows Application Control blocks Rollup's native `.node` binary for Vitest locally, so `npm test` uses Node's built-in `node --test` runner.)

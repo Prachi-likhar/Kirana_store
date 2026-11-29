@@ -23,6 +23,7 @@ import financeRoutes from './modules/finance/routes.js';
 import insightRoutes from './modules/insights/routes.js';
 import settingRoutes from './modules/settings/routes.js';
 import notificationRoutes from './modules/notifications/routes.js';
+import voiceRoutes from './modules/voice/routes.js';
 
 export function createApp() {
   const app = express();
@@ -66,6 +67,7 @@ export function createApp() {
   app.use('/api/v1', insightRoutes);
   app.use('/api/v1', settingRoutes);
   app.use('/api/v1', notificationRoutes);
+  app.use('/api/v1', voiceRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({

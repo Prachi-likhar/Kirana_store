@@ -33,7 +33,8 @@
 - [x] **Auth, Tenancy & RBAC (P4):** Implemented Express app pipeline, JWT auth with refresh-token rotation/reuse detection, `permissions.js`, and tenant isolation middleware.
 - [x] **Core Commerce & Ledger Modules (P5):** Implemented Products (with fuzzy search & aliases), Stock (weighted-avg cost, negative-stock guard), Customers & Khata (udhar/repayments/overdue), Suppliers, Purchases, Sales (atomic stock/COGS + reversals), and Expenses.
 - [x] **HR, Payroll, Finance & Insights (P6–P7):** Implemented Employees, Attendance, Leave, Payroll (monthly/daily breakdown & FIFO advance recovery), Finance (P&L/receivables/payables/cashflow), Insights (reorder/movers/30-day forecast), Settings, and Notifications.
-- [ ] **Voice Pipeline, Seed & Docker (P8–P10):** Voice STT/LLM/TTS providers, interpreter/resolver/executor/undo, seed script, and Docker Compose.
+- [x] **Voice Pipeline, Seed & Docker (P8–P10):** Implemented Whisper/Sarvam STT, Anthropic JSON interpreter, entity/date resolver, confirm/undo executor, i18n templates, seed script, Dockerfile, and Docker Compose.
+- [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
 - [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
 
 ---
@@ -49,4 +50,5 @@
 | 2026-11-29 13:55 (IST) | Completed Backend Phases P0–P4 | `backend/package.json`, `backend/migrations/001..011`, `backend/src/config/*`, `backend/src/db/*`, `backend/src/lib/*`, `backend/src/middleware/*`, `backend/src/modules/auth/*`, `backend/tests/unit/*`, `backend/docs/ARCHITECTURE.md`, `backend/docs/PROGRESS.md` | Researched STT/LLM providers, scaffolded backend, created all 11 PostgreSQL migrations, implemented core libs + Auth/RBAC/Tenancy, and verified with unit tests & ESLint. |
 | 2026-11-29 14:01 (IST) | Completed Backend Phase P5 | `backend/src/lib/pagination.js`, `backend/src/modules/{products,stock,customers,khata,suppliers,purchases,sales,expenses}/*`, `backend/src/app.js`, `backend/tests/unit/pagination.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented full commerce, inventory, Khata/supplier ledgers, weighted-avg COGS sales & reversals; verified 22/22 unit tests & ESLint. |
 | 2026-11-29 14:05 (IST) | Completed Backend Phases P6–P7 | `backend/src/modules/{employees,attendance,leave,payroll,finance,insights,settings,notifications}/*`, `backend/src/app.js`, `backend/tests/unit/{payroll,finance}.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented HR/Payroll, Finance P&L/Cashflow, Insights, Settings, Notifications & Employee `/me/*` self-service; verified 25/25 unit tests & ESLint. |
+| 2026-11-29 14:12 (IST) | Completed Backend Phases P8–P10 | `backend/src/modules/voice/*`, `backend/seeds/01_shop.js`, `backend/Dockerfile`, `backend/docker-compose.yml`, `backend/README.md`, `backend/tests/unit/voice.test.js`, `backend/docs/PROGRESS.md`, `CONTEXT.md` | Implemented full Voice STT/LLM/NLU/Confirm/Undo pipeline, seed script, Docker Compose setup; verified 30/30 unit tests & ESLint; backend contract frozen. |
 

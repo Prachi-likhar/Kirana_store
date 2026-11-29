@@ -1,0 +1,9 @@
+{
+  "confirm_prompt": "{summary}। ठीक है?",
+  "executed_ok": "हो गया। {summary}",
+  "undone_ok": "वापस कर दिया गया।",
+  "cancelled_ok": "रद्द कर दिया गया।",
+  "low_confidence": "कृपया दोहराएं या लिखकर बताएं।",
+  "clarify_needed": "कृपया सही विकल्प चुनें।",
+  "employee_restricted": "माफ़ करें, यह जानकारी केवल दुकान मालिक के लिए है।"
+}
