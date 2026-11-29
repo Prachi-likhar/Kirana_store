@@ -16,7 +16,7 @@ describe('HTTP app envelope & security boundaries', () => {
   });
 
   it('returns standard NOT_FOUND envelope on unknown routes', async () => {
-    const res = await request(app).get('/api/v1/nonexistent');
+    const res = await request(app).get('/unknown-route');
     assert.equal(res.status, 404);
     assert.equal(res.body.ok, false);
     assert.equal(res.body.error.code, 'NOT_FOUND');
