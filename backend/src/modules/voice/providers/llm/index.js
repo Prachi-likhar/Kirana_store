@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { env } from '../../../../config/env.js';
 import { AppError } from '../../../../lib/errors.js';
 import { llmInterpretationSchema } from '../../schema.js';
+import { interpretLocally } from './localFallback.js';
 
 const LLM_TIMEOUT_MS = 10000;
 
@@ -30,6 +31,9 @@ function buildSystemPrompt({ today, tz, businessType, catalogHints }) {
 
 export async function interpretWithLlm({ transcript, locale, today, tz, businessType = 'general', catalogHints = {} }) {
   if (!env.ANTHROPIC_API_KEY) {
+    if (env.NODE_ENV !== 'production') {
+      return llmInterpretationSchema.parse(interpretLocally(transcript));
+    }
     throw new AppError('LLM_FAILED', 'ANTHROPIC_API_KEY is not configured', 502);
   }
 
