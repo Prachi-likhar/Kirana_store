@@ -4,8 +4,11 @@ import { Layout } from './components/Layout';
 import { LoginPage } from './features/auth/LoginPage';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { InventoryPage } from './features/inventory/InventoryPage';
+import { SalesPage } from './features/sales/SalesPage';
 import { KhataPage } from './features/khata/KhataPage';
+import { EmployeesPage } from './features/employees/EmployeesPage';
 import { FinancePage } from './features/finance/FinancePage';
+import { InsightsPage } from './features/insights/InsightsPage';
 import { SettingsPage } from './features/settings/SettingsPage';
 import { EmployeeHomePage } from './features/employee-home/EmployeeHomePage';
 
@@ -40,6 +43,36 @@ export function AppRoutes() {
           <RequireRole allowed={['owner']}>
             <Layout>
               <KhataPage />
+            </Layout>
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/sales"
+        element={
+          <RequireRole allowed={['owner']}>
+            <Layout>
+              <SalesPage />
+            </Layout>
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/employees"
+        element={
+          <RequireRole allowed={['owner']}>
+            <Layout>
+              <EmployeesPage />
+            </Layout>
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/insights"
+        element={
+          <RequireRole allowed={['owner']}>
+            <Layout>
+              <InsightsPage />
             </Layout>
           </RequireRole>
         }
