@@ -1,0 +1,36 @@
+{
+  "appTitle": "Vyapar Voice",
+  "nav": {
+    "dashboard": "Dashboard",
+    "inventory": "Inventory",
+    "sales": "Sales",
+    "khata": "Khata",
+    "finance": "Finance",
+    "employees": "Staff",
+    "settings": "Settings",
+    "assistant": "Assistant"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register Business",
+    "phone": "Phone Number",
+    "pin": "PIN (4-6 digits)",
+    "shopName": "Business Name",
+    "ownerName": "Owner Name",
+    "businessType": "Business Type"
+  },
+  "voice": {
+    "tapToSpeak": "Tap to Speak",
+    "listening": "Listening...",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "undo": "Undo",
+    "typeCommand": "Type a command or tap the mic..."
+  },
+  "common": {
+    "save": "Save",
+    "loading": "Loading...",
+    "noData": "No records found",
+    "logout": "Logout"
+  }
+}

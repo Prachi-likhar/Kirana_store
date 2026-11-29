@@ -1,8 +1,11 @@
-# frontend/web - Antigravity instruction pack
+# Vyapar Voice — Web Frontend (React + TypeScript PWA)
 
-How to use:
-1. Extract this zip at the PROJECT ROOT. Extract all three packs into the same root; they merge into exactly two top-level folders: `backend/` and `frontend/` (with `frontend/web` and `frontend/app`).
-2. Open `frontend/web/` as the Antigravity workspace (or the root, with this package as the active scope).
-3. Antigravity reads `AGENTS.md` and `.agent/` automatically. If your version uses a different rules folder, copy `.agent/rules` content into its Rules panel.
-4. Paste your first prompt. The agent will follow `.agent/workflows/review-prompt.md`: read `docs/PROGRESS.md` and `docs/research/`, plan, build, run the final error check, then update the logs.
-5. Build order: backend first until "contract frozen" appears in `backend/docs/PROGRESS.md`; web and app can start with mocked APIs.
+Mobile-first responsive web app for SME business owners & employees across all business verticals.
+
+## Run Checklist
+1. `cp .env.example .env`
+2. `npm install`
+3. `npm run dev` (runs on http://localhost:5173, proxies `/api` to backend `:4000`)
+4. `npm run typecheck`
+5. `npm test`
+6. `npm run build`
