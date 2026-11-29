@@ -1,0 +1,2 @@
+# 06 Android and performance
+Hermes on, ProGuard/R8 default via EAS, new architecture only if all chosen libs support it (check). Budget: cold start < 3 s on a 3 GB RAM device, APK/AAB size tracked, no heavy chart libs on screens that do not show charts (lazy). Keep the JS thread free: do metering and waveform with throttled updates (<= 20 fps). Handle low memory (release recorder), back button behaviour, orientation locked to portrait, notifications channel for alerts (expo-notifications, optional; confirm scope with the backend contract before adding push).

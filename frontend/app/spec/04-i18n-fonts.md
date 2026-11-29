@@ -1,0 +1,2 @@
+# 04 i18n, fonts, formatting
+Default `hi`. Locale JSON mirrors web keys (parity test across 8 files). Save language in SecureStore/AsyncStorage and sync to `PATCH /me/language`. Indian digit grouping, Rupee symbol, dates in shop timezone. Fonts: bundle Noto Sans Devanagari + Latin; Bengali/Gujarati/Tamil/Telugu rely on Android system fonts first, add bundled fonts only if rendering is wrong (test on emulator, record in decisions.md). Do not machine-translate silently; flag uncertain strings in open-questions.md for native review.

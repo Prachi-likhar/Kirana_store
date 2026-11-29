@@ -1,0 +1,2 @@
+# 06 PWA and performance
+Installable PWA (manifest, icons, theme color, `display: standalone`). Service worker caches the app shell only (no API write caching). Offline: show a calm banner, keep input, disable write buttons; reads may show last cached data labelled "पुराना डेटा". Performance budget for mid-range Android on 4G: initial JS <= 250 KB gz (route-level code splitting, lazy Recharts), LCP < 2.5 s, no layout shift from fonts (font-display swap + preload).

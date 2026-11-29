@@ -1,0 +1,2 @@
+# 07 Accessibility and UX
+Touch targets >= 48x48 px, contrast AA+, never colour alone, labels with icons, focus rings, `aria-live` for voice status, support system font scaling up to 200%, reduce-motion honoured (pulse becomes static ring). Confirmation for every write. Plain Hindi sentences, no jargon ("उधार", "स्टॉक", "बिक्री"). Errors: what happened + what to do next + a button. One-handed use: primary actions in the lower half.

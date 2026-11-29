@@ -1,0 +1,3 @@
+# 03 Screens
+Same pages and data as web (see contract). Mobile layout: bottom tabs (Dashboard, Inventory, Khata, Sales, More). Lists use FlatList with `getItemLayout`/memoised rows for low-end phones; pull to refresh; skeletons; empty states with the hint "बोलकर जोड़ें". Employee role: only Employee Home + Assistant + Settings(language). Route groups enforce role; 403 handled gracefully.
+Dashboard numbers come from `/finance/summary` (label estimates "अनुमान"). Khata shows same-name customers with phone last-4. Employees screen: tap-to-mark attendance, leave approve/reject, payroll calculate with FULL breakdown, pay, advances. Insights shows "30 दिन का डेटा चाहिए" on 422.

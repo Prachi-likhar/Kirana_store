@@ -1,0 +1,3 @@
+# 09 Alerts and insights
+Alerts (cron job every hour + on-write checks): low stock (<= reorder_level), out of stock, expiry within N days, slow moving (no sale in N days), fast moving (sales velocity > threshold), overdue udhar (balance > 0 and older than N days). Thresholds configurable in `/settings` with sane defaults. Alerts create `notifications` (dedupe per entity per day) respecting `notification_preferences`.
+Insights: reorder suggestions (from sales velocity over last 30 days, labelled `estimate`), movers, forecast (>= 30 days data else 422). All insight text is generated from numbers computed by SQL; if an LLM writes a summary it receives only computed numbers and must not add new ones (validate numbers in output are a subset of the input).
