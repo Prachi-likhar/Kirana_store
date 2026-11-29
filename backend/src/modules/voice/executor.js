@@ -5,6 +5,7 @@ import { toPaise } from '../../lib/money.js';
 import { writeAuditLog } from '../../lib/audit.js';
 import * as salesService from '../sales/service.js';
 import * as stockService from '../stock/service.js';
+import * as productsService from '../products/service.js';
 import * as khataService from '../khata/service.js';
 import * as expensesService from '../expenses/service.js';
 import { renderTemplate } from './templates/index.js';
@@ -33,7 +34,19 @@ export async function confirmCommand(ctx, commandId, overrides = {}, locale = 'h
 
   for (const op of operations) {
     const ent = { ...op.entities, ...(overrides[op.id] || {}) };
-    if (op.intent === 'sale' && ent.productId && ent.qty) {
+    if (op.intent === 'add_product' && (ent.product || ent.productName)) {
+      const pricePaise = ent.amount ? toPaise(ent.amount) : 0;
+      const created = await productsService.create(voiceCtx, {
+        name: ent.productName || ent.product,
+        unit: ent.unit || 'pcs',
+        sellPricePaise: pricePaise,
+        mrpPaise: pricePaise,
+      });
+      if (ent.qty && Number(ent.qty) > 0) {
+        await stockService.stockIn(voiceCtx, { productId: created.id, qty: ent.qty });
+      }
+      results.push({ intent: 'add_product', id: created.id, name: created.name });
+    } else if (op.intent === 'sale' && ent.productId && ent.qty) {
       const sale = await salesService.create(voiceCtx, {
         customerId: ent.personId || null,
         paymentMode: ent.paymentMode || 'cash',

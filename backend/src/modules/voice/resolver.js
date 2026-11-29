@@ -37,7 +37,7 @@ export async function resolveOperationEntities(trx, ctx, op) {
   const clarifications = [];
   const resolved = { ...op.entities };
 
-  if (op.entities?.product) {
+  if (op.entities?.product && op.intent !== 'add_product') {
     const matches = await productsRepo.searchProducts(trx, ctx, normalizeText(op.entities.product), 5);
     if (matches.length === 1 && matches[0].score >= 0.85) {
       resolved.productId = matches[0].id;

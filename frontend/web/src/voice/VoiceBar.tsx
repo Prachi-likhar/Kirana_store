@@ -1,14 +1,34 @@
 import { useRef, useState } from 'react';
 import { Mic, MicOff, Send, Check, X, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../api/client';
 import type { VoiceInterpretResponse } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
 import { Button } from '../components/ui/Button';
 
+interface BrowserSpeechRecognition {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((ev: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+function getSpeechRecognitionCtor(): (new () => BrowserSpeechRecognition) | null {
+  const w = window as unknown as Record<string, unknown>;
+  return (w.SpeechRecognition || w.webkitSpeechRecognition || null) as
+    | (new () => BrowserSpeechRecognition)
+    | null;
+}
+
 export function VoiceBar() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [recording, setRecording] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [busy, setBusy] = useState(false);
@@ -16,6 +36,7 @@ export function VoiceBar() {
   const [executedId, setExecutedId] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const speechRef = useRef<BrowserSpeechRecognition | null>(null);
   const chunksRef = useRef<Blob[]>([]);
 
   async function interpretText(text: string) {
@@ -41,12 +62,63 @@ export function VoiceBar() {
   }
 
   async function toggleMic() {
-    if (recording && recorderRef.current) {
-      recorderRef.current.stop();
+    if (recording) {
+      speechRef.current?.stop();
+      recorderRef.current?.stop();
       setRecording(false);
       return;
     }
 
+    // Prefer Chrome/Edge built-in Web Speech API so mic works locally without external STT keys
+    const SpeechCtor = getSpeechRecognitionCtor();
+    if (SpeechCtor) {
+      const rec = new SpeechCtor();
+      const langMap: Record<string, string> = {
+        hi: 'hi-IN',
+        hinglish: 'hi-IN',
+        en: 'en-IN',
+        mr: 'mr-IN',
+        gu: 'gu-IN',
+        bn: 'bn-IN',
+        ta: 'ta-IN',
+        te: 'te-IN',
+      };
+      rec.lang = langMap[user?.language || 'hi'] || 'hi-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      rec.onresult = async (event) => {
+        const spoken = event.results?.[0]?.[0]?.transcript || '';
+        setRecording(false);
+        if (spoken.trim()) {
+          setTranscript(spoken);
+          await interpretText(spoken);
+        } else {
+          setStatusMsg(t('voice.tapToSpeak'));
+        }
+      };
+
+      rec.onerror = (ev) => {
+        setRecording(false);
+        setStatusMsg(
+          ev.error === 'not-allowed'
+            ? 'Microphone permission denied. Allow mic access or type below.'
+            : `Mic error (${ev.error}). You can type your command below.`,
+        );
+      };
+
+      rec.onend = () => {
+        setRecording(false);
+      };
+
+      speechRef.current = rec;
+      setStatusMsg(null);
+      setRecording(true);
+      rec.start();
+      return;
+    }
+
+    // Fallback to MediaRecorder -> /voice/transcribe if SpeechRecognition is unavailable
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
@@ -102,6 +174,7 @@ export function VoiceBar() {
       setStatusMsg(res.data.spokenText);
       setPending(null);
       setTranscript('');
+      await queryClient.invalidateQueries();
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Confirmation failed');
     } finally {
@@ -125,6 +198,7 @@ export function VoiceBar() {
       });
       setStatusMsg(res.data.spokenText);
       setExecutedId(null);
+      await queryClient.invalidateQueries();
     } finally {
       setBusy(false);
     }
@@ -146,7 +220,13 @@ export function VoiceBar() {
                       key={opt.value}
                       variant="secondary"
                       className="text-sm"
-                      onClick={() => interpretText(`${transcript} ${opt.label}`)}
+                      onClick={() =>
+                        interpretText(
+                          c.kind === 'create_entity'
+                            ? `add product ${opt.value}`
+                            : `${transcript} ${opt.label}`,
+                        )
+                      }
                     >
                       {opt.label} {opt.hint ? `(${opt.hint})` : ''}
                     </Button>

@@ -1,5 +1,7 @@
 import { normalizeText, parseSpokenNumber } from '../../../../lib/text.js';
 
+const UNITS = new Set(['kg', 'gm', 'g', 'litre', 'liter', 'l', 'ml', 'pcs', 'piece', 'packet', 'pack', 'box', 'strip', 'dozen', 'bag', 'meter']);
+
 /**
  * Deterministic local NLU fallback when ANTHROPIC_API_KEY is not configured.
  * Supports Hindi, Hinglish, and English commands for local development/testing.
@@ -8,18 +10,29 @@ export function interpretLocally(transcript) {
   const text = normalizeText(transcript);
   const tokens = text.split(' ').filter(Boolean);
 
-  // Extract first numeric or spoken number
   let amountOrQty = null;
+  let unit = null;
+  const nameTokens = [];
+
   for (const tok of tokens) {
-    const val = parseSpokenNumber(tok);
-    if (val !== null) {
-      amountOrQty = val;
-      break;
+    const num = parseSpokenNumber(tok);
+    if (num !== null && amountOrQty === null) {
+      amountOrQty = num;
+      continue;
+    }
+    if (UNITS.has(tok) && !unit) {
+      unit = tok === 'g' ? 'gm' : tok === 'liter' || tok === 'l' ? 'litre' : tok === 'piece' ? 'pcs' : tok;
+      continue;
+    }
+    if (!/^(add|create|new|naya|nayi|product|item|karo|banao|stock|in|sale|becha|bechi|aaya|aayi|rupees|rupaye|rs|ka|ki|ke|ko|mein|me)$/.test(tok)) {
+      nameTokens.push(tok);
     }
   }
 
   let intent = 'sale';
-  if (/aaya|aayi|stock in|kharida|received|add stock/.test(text)) {
+  if (/add product|create product|new product|naya product|nayi product|add item|new item|product add|item add/.test(text)) {
+    intent = 'add_product';
+  } else if (/aaya|aayi|stock in|kharida|received|add stock/.test(text)) {
     intent = 'stock_in';
   } else if (/udhar|credit|likh do|khata/.test(text) && !/jama|diya|paid|payment/.test(text)) {
     intent = 'khata_credit';
@@ -44,15 +57,37 @@ export function interpretLocally(transcript) {
       : 'cash';
 
   const isMoneyIntent = ['khata_credit', 'khata_payment', 'supplier_payment', 'expense_add'].includes(intent);
+  const productName = nameTokens.join(' ') || tokens[0] || null;
+
+  if (intent === 'add_product') {
+    return {
+      operations: [
+        {
+          intent,
+          entities: {
+            product: productName,
+            qty: null,
+            unit: unit || 'pcs',
+            person: null,
+            amount: amountOrQty,
+            date: 'aaj',
+            paymentMode: null,
+          },
+          confidence: productName ? 0.9 : 0.65,
+          ambiguities: productName ? [] : ['Product name not detected'],
+        },
+      ],
+    };
+  }
 
   return {
     operations: [
       {
         intent,
         entities: {
-          product: !isMoneyIntent ? tokens[0] || null : null,
+          product: !isMoneyIntent ? productName : null,
           qty: !isMoneyIntent ? amountOrQty : null,
-          unit: null,
+          unit,
           person: intent.startsWith('khata') || intent === 'supplier_payment' ? tokens[0] || null : null,
           amount: isMoneyIntent ? amountOrQty : null,
           date: /kal/.test(text) ? 'kal' : 'aaj',

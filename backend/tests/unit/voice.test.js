@@ -7,6 +7,7 @@ const { llmInterpretationSchema } = await import('../../src/modules/voice/schema
 const { isNoiseTranscript } = await import('../../src/modules/voice/providers/speech/index.js');
 const { resolveRelativeDate } = await import('../../src/modules/voice/resolver.js');
 const { renderTemplate } = await import('../../src/modules/voice/templates/index.js');
+const { interpretLocally } = await import('../../src/modules/voice/providers/llm/localFallback.js');
 
 describe('voice pipeline unit tests', () => {
   it('validates multi-operation LLM JSON output against zod schema', () => {
@@ -60,5 +61,12 @@ describe('voice pipeline unit tests', () => {
     assert.ok(renderTemplate('hi', 'confirm_prompt', { summary: 'चावल 5 किलो' }).includes('ठीक है?'));
     assert.ok(renderTemplate('hinglish', 'executed_ok', { summary: 'Done' }).startsWith('Ho gaya.'));
     assert.equal(renderTemplate('en', 'undone_ok'), 'Action has been undone.');
+  });
+
+  it('parses add_product commands in local rule-based fallback', () => {
+    const res = interpretLocally('add product Lux soap 40 rupees');
+    assert.equal(res.operations[0].intent, 'add_product');
+    assert.equal(res.operations[0].entities.product, 'lux soap');
+    assert.equal(res.operations[0].entities.amount, 40);
   });
 });
