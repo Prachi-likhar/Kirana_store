@@ -17,7 +17,10 @@ export default function OwnerLayout() {
         <Tabs screenOptions={{ headerTitleStyle: { fontWeight: '700' }, tabBarStyle: { height: 60 } }}>
           <Tabs.Screen name="index" options={{ title: t('nav.dashboard') }} />
           <Tabs.Screen name="inventory" options={{ title: t('nav.inventory') }} />
+          <Tabs.Screen name="sales" options={{ title: t('nav.sales') }} />
           <Tabs.Screen name="khata" options={{ title: t('nav.khata') }} />
+          <Tabs.Screen name="finance" options={{ title: t('nav.finance') }} />
+          <Tabs.Screen name="more" options={{ title: 'More' }} />
           <Tabs.Screen name="settings" options={{ title: t('nav.settings') }} />
         </Tabs>
       </View>

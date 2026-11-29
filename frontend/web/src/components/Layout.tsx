@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, Package, ShoppingCart, Users, UserCheck, IndianRupee, TrendingUp, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Truck, Receipt, Users, UserCheck, IndianRupee, TrendingUp, Bell, Settings, LogOut } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider';
 import { VoiceBar } from '../voice/VoiceBar';
 
@@ -14,10 +14,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { to: '/', label: t('nav.dashboard'), icon: LayoutDashboard },
     { to: '/inventory', label: t('nav.inventory'), icon: Package },
     { to: '/sales', label: t('nav.sales'), icon: ShoppingCart },
+    { to: '/purchases', label: 'Purchases', icon: Truck },
+    { to: '/expenses', label: 'Expenses', icon: Receipt },
     { to: '/khata', label: t('nav.khata'), icon: Users },
     { to: '/employees', label: t('nav.employees'), icon: UserCheck },
     { to: '/finance', label: t('nav.finance'), icon: IndianRupee },
     { to: '/insights', label: 'Insights', icon: TrendingUp },
+    { to: '/notifications', label: 'Alerts', icon: Bell },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];
 

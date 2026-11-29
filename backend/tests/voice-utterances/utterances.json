@@ -1,0 +1,17 @@
+[
+  { "id": "u01", "businessType": "kirana", "role": "owner", "transcript": "चावल 20 किलो आया", "expectedIntent": "stock_in", "expectConfirm": true },
+  { "id": "u02", "businessType": "kirana", "role": "owner", "transcript": "रमेश को 500 का उधार लिख दो", "expectedIntent": "khata_credit", "expectConfirm": true },
+  { "id": "u03", "businessType": "kirana", "role": "owner", "transcript": "Ramesh ne 200 rupaye jama kiye", "expectedIntent": "khata_payment", "expectConfirm": true },
+  { "id": "u04", "businessType": "pharmacy", "role": "owner", "transcript": "Dolo 650 10 strip aayi", "expectedIntent": "stock_in", "expectConfirm": true },
+  { "id": "u05", "businessType": "pharmacy", "role": "owner", "transcript": "2 strip Crocin cash mein bechi", "expectedIntent": "sale", "expectConfirm": true },
+  { "id": "u06", "businessType": "apparel", "role": "owner", "transcript": "5 piece cotton shirt UPI pe biki", "expectedIntent": "sale", "expectConfirm": true },
+  { "id": "u07", "businessType": "hardware", "role": "owner", "transcript": "10 bag cement aaya aaj", "expectedIntent": "stock_in", "expectConfirm": true },
+  { "id": "u08", "businessType": "services", "role": "owner", "transcript": "bijli ka bill 1500 rupaye kharch hua", "expectedIntent": "expense_add", "expectConfirm": true },
+  { "id": "u09", "businessType": "wholesale", "role": "owner", "transcript": "Metro wholesale ko 5000 payment kiya", "expectedIntent": "supplier_payment", "expectConfirm": true },
+  { "id": "u10", "businessType": "retail", "role": "owner", "transcript": "Aaj ki bikri kitni hui", "expectedIntent": "report_query", "expectConfirm": false },
+  { "id": "u11", "businessType": "kirana", "role": "owner", "transcript": "Chini ka stock kitna bacha hai", "expectedIntent": "stock_query", "expectConfirm": false },
+  { "id": "u12", "businessType": "kirana", "role": "employee", "transcript": "Meri attendance laga do aaj ki", "expectedIntent": "attendance_mark", "expectConfirm": true },
+  { "id": "u13", "businessType": "kirana", "role": "employee", "transcript": "Meri salary kitni bani is mahine", "expectedIntent": "salary_query", "expectConfirm": false },
+  { "id": "u14", "businessType": "kirana", "role": "employee", "transcript": "Aaj ka munafa batao", "expectedIntent": "report_query", "expectErrorCode": "FORBIDDEN_ROLE" },
+  { "id": "u15", "businessType": "general", "role": "owner", "transcript": "Kuch saman becha", "expectedIntent": "sale", "expectClarification": true }
+]
