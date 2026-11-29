@@ -25,6 +25,7 @@
 ## Current Status & Roadmap
 - [x] **Repository Cloned & Explored:** Instruction pack containing backend, web frontend, and mobile app specifications extracted and verified.
 - [x] **Context & Push Protocol Initialized:** `CONTEXT.md` created to track all changes, and direct-push workflow enabled.
+- [x] **Autonomous Skill & Web Research Protocol:** Added `skill-builder-and-web-research` skill allowing automatic on-the-fly skill generation and direct web research.
 - [ ] **Backend Scaffolding & Setup:** Initialize Node.js 20 LTS, Express, PostgreSQL, Knex migrations, and Docker Compose.
 - [ ] **Core Business Modules:** Inventory, Khata (Udhar ledger), Employees/Payroll, Expenses, Voice STT/TTS pipeline, and AI Insights.
 - [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
@@ -36,4 +37,5 @@
 | Date & Time | Step / Task | Files Changed / Created | Summary of Work Done |
 | :--- | :--- | :--- | :--- |
 | 2026-11-29 13:21 (IST) | Initialized Context & Step-Push Protocol | `CONTEXT.md` | Created project context log to record all changes and enforce direct git pushing to GitHub after every step. |
+| 2026-11-29 13:26 (IST) | Added Skill Builder & Web Research Capability | `.agent/skills/skill-builder-and-web-research/SKILL.md`, `backend/.agent/skills/skill-builder-and-web-research/SKILL.md`, `CONTEXT.md` | Added self-skill creation and direct web research protocols to automatically acquire knowledge and build tools on demand. |
 
