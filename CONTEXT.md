@@ -2,7 +2,7 @@
 
 ## Repository Overview
 - **Project Name:** Kirana Store
-- **Description:** Mobile-first voice assistant + web dashboard for kirana (retail grocery) shop owners and employees in India (supporting bilingual Hindi/English voice input, Khata ledger, inventory, payroll, and financial tracking).
+- **Description:** Mobile-first voice assistant + web dashboard for small and medium business owners across all verticals (Kirana/grocery, retail, wholesale, pharmacy, apparel, electronics, services, etc.) in India (supporting bilingual Hindi/English voice input, Khata ledger, inventory, payroll, and financial tracking).
 - **GitHub Repository:** `https://github.com/Prachi-likhar/Kirana_store.git`
 - **Default Branch:** `main`
 
@@ -26,6 +26,7 @@
 - [x] **Repository Cloned & Explored:** Instruction pack containing backend, web frontend, and mobile app specifications extracted and verified.
 - [x] **Context & Push Protocol Initialized:** `CONTEXT.md` created to track all changes, and direct-push workflow enabled.
 - [x] **Autonomous Skill & Web Research Protocol:** Added `skill-builder-and-web-research` skill allowing automatic on-the-fly skill generation and direct web research.
+- [x] **Multi-Business Architecture Adaptation:** Generalized specifications and database schema to support all business types (retail, wholesale, pharmacy, electronics, apparel, etc.) with custom profiles.
 - [ ] **Backend Scaffolding & Setup:** Initialize Node.js 20 LTS, Express, PostgreSQL, Knex migrations, and Docker Compose.
 - [ ] **Core Business Modules:** Inventory, Khata (Udhar ledger), Employees/Payroll, Expenses, Voice STT/TTS pipeline, and AI Insights.
 - [ ] **Frontend Implementation:** Web dashboard (React) and Mobile App (React Native).
@@ -38,4 +39,5 @@
 | :--- | :--- | :--- | :--- |
 | 2026-11-29 13:21 (IST) | Initialized Context & Step-Push Protocol | `CONTEXT.md` | Created project context log to record all changes and enforce direct git pushing to GitHub after every step. |
 | 2026-11-29 13:26 (IST) | Added Skill Builder & Web Research Capability | `.agent/skills/skill-builder-and-web-research/SKILL.md`, `backend/.agent/skills/skill-builder-and-web-research/SKILL.md`, `CONTEXT.md` | Added self-skill creation and direct web research protocols to automatically acquire knowledge and build tools on demand. |
+| 2026-11-29 13:34 (IST) | Generalized Architecture for All Business Verticals | `backend/docs/research/decisions.md`, `backend/docs/ASSUMPTIONS.md`, `backend/spec/00-overview.md`, `backend/spec/02-database.md`, `CONTEXT.md` | Configured multi-vertical architecture with `business_type` profiles to serve any business type (retail, wholesale, pharmacy, electronics, apparel, services, etc.). |
 

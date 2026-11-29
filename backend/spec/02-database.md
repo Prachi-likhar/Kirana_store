@@ -3,7 +3,7 @@ Conventions: snake_case; PK `id uuid default gen_random_uuid()` (enable `pgcrypt
 Index rule: every table gets `(shop_id, ...)` composite indexes matching its main query; unique constraints include shop_id.
 
 ## Tables (all required, with FKs, indexes, CHECKs)
-- shops(id, name, owner_user_id?, timezone default 'Asia/Kolkata', default_language default 'hi', settings jsonb default '{}')
+- shops(id, name, owner_user_id?, business_type CHECK in ('kirana','retail','wholesale','pharmacy','apparel','electronics','hardware','services','general') default 'general', timezone default 'Asia/Kolkata', default_language default 'hi', settings jsonb default '{}')
 - users(id, shop_id, name, phone, pin_hash, role CHECK in (owner,employee), is_active, UNIQUE(phone) globally or (shop_id,phone) - decide, log in decisions.md)
 - user_language_preferences(user_id pk/fk, language CHECK in (hi,hinglish,en,mr,gu,bn,ta,te), tts_enabled bool)
 - employees(id, shop_id, user_id fk unique, name, phone, joined_on, is_active)
