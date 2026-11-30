@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 const dbUrl = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sme_store';
-const isLocalDb = dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1');
+const useSsl = dbUrl.includes('render.com') || dbUrl.includes('sslmode=require');
 
 export default {
   development: {
@@ -28,12 +28,12 @@ export default {
   },
   production: {
     client: 'pg',
-    connection: isLocalDb
-      ? dbUrl
-      : {
+    connection: useSsl
+      ? {
           connectionString: dbUrl,
           ssl: { rejectUnauthorized: false },
-        },
+        }
+      : dbUrl,
     pool: { min: 2, max: 10 },
     migrations: {
       directory: './migrations',

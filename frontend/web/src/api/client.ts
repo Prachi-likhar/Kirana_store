@@ -1,6 +1,8 @@
 import type { ApiErrorPayload, ApiSuccess } from './types';
 
-const RAW_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const RAW_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? 'https://sme-voice-backend.onrender.com/api/v1' : '/api/v1');
 const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 
 export class ApiClientError extends Error {
@@ -76,11 +78,23 @@ export async function apiRequest<T>(
     }
   }
 
-  const json = await res.json();
-  if (!res.ok || !json.ok) {
-    const errPayload = (json as ApiErrorPayload).error || {
+  const rawText = await res.text();
+  let json: unknown = null;
+  try {
+    json = rawText ? JSON.parse(rawText) : null;
+  } catch {
+    throw new ApiClientError(res.status, {
+      code: 'INVALID_RESPONSE',
+      message: `Server returned non-JSON response (${res.status})`,
+      i18nKey: 'errors.internal',
+      details: {},
+    });
+  }
+
+  if (!res.ok || !json || !(json as { ok?: boolean }).ok) {
+    const errPayload = (json as ApiErrorPayload | null)?.error || {
       code: 'INTERNAL',
-      message: 'Unexpected API error',
+      message: `Request failed with status ${res.status}`,
       i18nKey: 'errors.internal',
       details: {},
     };
