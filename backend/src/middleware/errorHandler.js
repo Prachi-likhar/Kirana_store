@@ -31,7 +31,7 @@ export function errorHandler(err, req, res, _next) {
     ok: false,
     error: {
       code: 'INTERNAL',
-      message: 'Internal server error',
+      message: err?.message || 'Internal server error',
       i18nKey: 'errors.internal',
       details: {},
     },

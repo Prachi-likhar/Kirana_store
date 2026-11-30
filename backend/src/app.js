@@ -46,6 +46,7 @@ export function createApp() {
     let dbStatus = 'ok';
     try {
       await db.raw('SELECT 1');
+      await db('shops').count('* as count').first();
     } catch (err) {
       dbStatus = err.message;
     }
