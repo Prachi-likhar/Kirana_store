@@ -1,9 +1,12 @@
 import 'dotenv/config';
 
+const dbUrl = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sme_store';
+const isLocalDb = dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1');
+
 export default {
   development: {
     client: 'pg',
-    connection: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sme_store',
+    connection: dbUrl,
     migrations: {
       directory: './migrations',
       tableName: 'knex_migrations',
@@ -14,7 +17,7 @@ export default {
   },
   test: {
     client: 'pg',
-    connection: process.env.TEST_DATABASE_URL || process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sme_store_test',
+    connection: process.env.TEST_DATABASE_URL || dbUrl,
     migrations: {
       directory: './migrations',
       tableName: 'knex_migrations',
@@ -25,7 +28,12 @@ export default {
   },
   production: {
     client: 'pg',
-    connection: process.env.DATABASE_URL,
+    connection: isLocalDb
+      ? dbUrl
+      : {
+          connectionString: dbUrl,
+          ssl: { rejectUnauthorized: false },
+        },
     pool: { min: 2, max: 10 },
     migrations: {
       directory: './migrations',

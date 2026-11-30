@@ -1,6 +1,7 @@
 import type { ApiErrorPayload, ApiSuccess } from './types';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const RAW_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 
 export class ApiClientError extends Error {
   code: string;
