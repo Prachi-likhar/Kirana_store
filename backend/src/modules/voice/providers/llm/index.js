@@ -5,6 +5,14 @@ import { llmInterpretationSchema } from '../../schema.js';
 import { interpretLocally } from './localFallback.js';
 
 const LLM_TIMEOUT_MS = 10000;
+const GEMINI_FALLBACK_MODELS = [
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.8-flash',
+];
+const MODEL_RETRY_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
+const AUTH_ERROR_STATUSES = new Set([400, 401, 403]);
 
 function stripCodeFences(raw) {
   return String(raw || '')
@@ -31,41 +39,67 @@ function buildSystemPrompt({ today, tz, businessType, catalogHints }) {
   ].join('\n');
 }
 
-async function interpretWithGemini({ system, transcript, locale }) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
-  let prompt = `${system}\n\nLocale: ${locale}\nTranscript: ${transcript}`;
+async function requestGeminiOnce({ model, apiKey, prompt }) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.1,
+        },
+      }),
+      signal: controller.signal,
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text();
+      const err = new Error(`Gemini API ${res.status}: ${errBody.slice(0, 200)}`);
+      err.status = res.status;
+      throw err;
+    }
+
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsedJson = JSON.parse(stripCodeFences(rawText));
+    return llmInterpretationSchema.parse(parsedJson);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function interpretWithGemini({
+  system,
+  transcript,
+  locale,
+  apiKey = env.GEMINI_API_KEY,
+  primaryModel = env.GEMINI_MODEL,
+}) {
+  const models = [...new Set([primaryModel, ...GEMINI_FALLBACK_MODELS].filter(Boolean))];
   let lastError = null;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.1,
-          },
-        }),
-        signal: controller.signal,
-      });
+  for (const model of models) {
+    let prompt = `${system}\n\nLocale: ${locale}\nTranscript: ${transcript}`;
 
-      if (!res.ok) {
-        const errBody = await res.text();
-        throw new Error(`Gemini API ${res.status}: ${errBody.slice(0, 200)}`);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await requestGeminiOnce({ model, apiKey, prompt });
+      } catch (err) {
+        lastError = err;
+        if (AUTH_ERROR_STATUSES.has(err.status)) {
+          throw err;
+        }
+        if (MODEL_RETRY_STATUSES.has(err.status) || err.name === 'AbortError') {
+          break;
+        }
+        prompt = `${system}\n\nPrevious JSON was invalid (${err.message}). Return ONLY valid JSON for: ${transcript}`;
       }
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const parsedJson = JSON.parse(stripCodeFences(rawText));
-      return llmInterpretationSchema.parse(parsedJson);
-    } catch (err) {
-      lastError = err;
-      prompt = `${system}\n\nPrevious JSON was invalid (${err.message}). Return ONLY valid JSON for: ${transcript}`;
-    } finally {
-      clearTimeout(timer);
     }
   }
   throw lastError;

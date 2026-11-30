@@ -46,7 +46,6 @@ export function createApp() {
     let dbStatus = 'ok';
     try {
       await db.raw('SELECT 1');
-      await db('shops').count('* as count').first();
     } catch (err) {
       dbStatus = err.message;
     }
@@ -55,6 +54,8 @@ export function createApp() {
       data: {
         status: 'ok',
         db: dbStatus,
+        llmConfigured: Boolean(env.GEMINI_API_KEY || env.ANTHROPIC_API_KEY),
+        geminiModel: env.GEMINI_MODEL,
         timestamp: new Date().toISOString(),
       },
     });
