@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vyapar Voice — Figma Design Artboards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans Devanagari"', '"Noto Sans"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                600: '#0d9488',
+                700: '#0f766e',
+                800: '#115e59',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif; }
+      .artboard { width: 390px; min-height: 844px; flex-shrink: 0; }
+    </style>
+  </head>
+  <body class="bg-slate-200 p-10">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-slate-900">Vyapar Voice — UI Screens (Figma Import Sheet)</h1>
+      <p class="mt-1 text-base text-slate-600">
+        Import this page into Figma using the <strong>html.to.design</strong> plugin to get editable frames &amp; auto-layout layers.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-10">
+      <!-- 01. LOGIN & REGISTER -->
+      <div class="artboard flex flex-col justify-center rounded-3xl border border-slate-300 bg-slate-100 p-5 shadow-xl">
+        <div class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">01 / Login &amp; Multi-Business</div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-xl font-bold text-slate-900">व्यापार वॉइस</h2>
+          <div class="mt-4 flex gap-2">
+            <div class="flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-brand-700 font-semibold text-white">लॉगिन करें</div>
+            <div class="flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-slate-200 font-semibold text-slate-900">नया व्यापार</div>
+          </div>
+          <div class="mt-4 space-y-3">
+            <div class="flex min-h-[48px] items-center rounded-xl border border-slate-300 px-3 text-slate-500">दुकान / व्यापार का नाम</div>
+            <div class="flex min-h-[48px] items-center justify-between rounded-xl border border-slate-300 px-3 text-slate-800">
+              <span>Business: Kirana / Pharmacy / Retail</span>
+              <span>▾</span>
+            </div>
+            <div class="flex min-h-[48px] items-center rounded-xl border border-slate-300 px-3 text-slate-500">9876543210</div>
+            <div class="flex min-h-[48px] items-center rounded-xl border border-slate-300 px-3 text-slate-500">••••</div>
+            <div class="flex min-h-[48px] items-center justify-center rounded-xl bg-brand-700 font-semibold text-white">लॉगिन करें</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. DASHBOARD + VOICE BAR -->
+      <div class="artboard relative flex flex-col overflow-hidden rounded-3xl border border-slate-300 bg-slate-50 shadow-xl">
+        <div class="border-b border-slate-200 bg-white px-4 py-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-lg font-bold text-brand-700">Sharma General Store</div>
+              <div class="text-xs text-slate-500">Kirana / Grocery · Rajesh Sharma</div>
+            </div>
+            <div class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-600">लॉगआउट</div>
+          </div>
+          <div class="mt-2 flex gap-2 text-xs font-semibold">
+            <span class="rounded-xl bg-brand-700 px-3 py-2 text-white">डैशबोर्ड</span>
+            <span class="rounded-xl px-3 py-2 text-slate-700">स्टॉक</span>
+            <span class="rounded-xl px-3 py-2 text-slate-700">बिक्री</span>
+            <span class="rounded-xl px-3 py-2 text-slate-700">खाता</span>
+          </div>
+        </div>
+
+        <div class="flex-1 space-y-3 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">02 / Owner Dashboard</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="text-xs text-slate-500">Revenue (Actual)</div>
+              <div class="mt-1 text-xl font-bold text-slate-900">₹48,500.00</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="text-xs text-slate-500">Net Profit (Actual)</div>
+              <div class="mt-1 text-xl font-bold text-emerald-700">₹9,240.00</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="text-xs text-slate-500">Khata Receivables</div>
+              <div class="mt-1 text-xl font-bold text-slate-900">₹12,400.00</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="text-xs text-slate-500">Supplier Payables</div>
+              <div class="mt-1 text-xl font-bold text-slate-900">₹6,800.00</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="mb-2 text-base font-bold text-slate-900">Low Stock Alerts</div>
+            <div class="flex justify-between border-b border-slate-100 py-2 text-sm">
+              <span>Tata Salt (1kg)</span>
+              <span class="font-bold text-red-600">4 packet</span>
+            </div>
+            <div class="flex justify-between py-2 text-sm">
+              <span>Aashirvaad Atta</span>
+              <span class="font-bold text-red-600">6 kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persistent VoiceBar -->
+        <div class="border-t border-slate-200 bg-white p-3">
+          <div class="flex items-center gap-2">
+            <div class="flex min-h-[48px] flex-1 items-center rounded-xl border border-slate-300 px-3 text-sm text-slate-400">
+              यहाँ लिखें या माइक दबाएं...
+            </div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-800">➤</div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 text-white">🎤</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03. INVENTORY & ADD PRODUCT -->
+      <div class="artboard relative flex flex-col overflow-hidden rounded-3xl border border-slate-300 bg-slate-50 shadow-xl">
+        <div class="border-b border-slate-200 bg-white px-4 py-3 font-bold text-brand-700">03 / Inventory &amp; Add Product</div>
+        <div class="flex-1 space-y-3 p-4">
+          <div class="flex gap-2">
+            <div class="flex min-h-[48px] flex-1 items-center rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-400">
+              Search products / aliases...
+            </div>
+            <div class="flex min-h-[48px] items-center rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white">
+              + Add Product
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+            <div class="text-base font-bold text-slate-900">Add New Product</div>
+            <div class="flex min-h-[44px] items-center rounded-xl border border-slate-300 px-3 text-sm text-slate-600">Lux Soap</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex min-h-[44px] items-center rounded-xl border border-slate-300 px-3 text-sm">Unit: pcs</div>
+              <div class="flex min-h-[44px] items-center rounded-xl border border-slate-300 px-3 text-sm">Sell: ₹40.00</div>
+            </div>
+            <div class="flex min-h-[48px] items-center justify-center rounded-xl bg-brand-700 text-sm font-semibold text-white">Save Product</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="mb-2 font-bold text-slate-900">Products &amp; Stock</div>
+            <div class="flex justify-between border-b border-slate-100 py-2">
+              <div>
+                <div class="font-bold text-slate-900">Basmati Chawal</div>
+                <div class="text-xs text-slate-500">Sell: ₹110.00 / kg</div>
+              </div>
+              <div class="font-semibold text-brand-700">50 kg</div>
+            </div>
+            <div class="flex justify-between py-2">
+              <div>
+                <div class="font-bold text-slate-900">Toor Dal</div>
+                <div class="text-xs text-slate-500">Sell: ₹150.00 / kg</div>
+              </div>
+              <div class="font-semibold text-brand-700">32 kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04. VOICE CONFIRMATION & KHATA -->
+      <div class="artboard relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300 bg-slate-50 shadow-xl">
+        <div class="border-b border-slate-200 bg-white px-4 py-3 font-bold text-brand-700">04 / Khata &amp; Voice Confirm</div>
+        <div class="flex-1 p-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="mb-2 text-base font-bold text-slate-900">Customer Khata (Receivables)</div>
+            <div class="flex justify-between border-b border-slate-100 py-3">
+              <div>
+                <div class="font-bold text-slate-900">Ramesh Verma</div>
+                <div class="text-xs text-slate-500">•••• 1234</div>
+              </div>
+              <div class="font-bold text-slate-900">₹1,250.00</div>
+            </div>
+            <div class="flex justify-between py-3">
+              <div>
+                <div class="font-bold text-slate-900">Ramesh Gupta</div>
+                <div class="text-xs text-slate-500">•••• 5678</div>
+              </div>
+              <div class="font-bold text-slate-900">₹450.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 bg-white p-3 space-y-2">
+          <div class="rounded-xl border border-brand-600/40 bg-brand-50 p-3">
+            <div class="font-bold text-slate-900">khata_credit (Ramesh Verma)</div>
+            <div class="mt-1 text-sm text-slate-700">रमेश वर्मा के खाते में ₹500 उधार। ठीक है?</div>
+            <div class="mt-3 flex gap-2">
+              <div class="flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-brand-700 font-semibold text-white">✓ हाँ, पक्का करें</div>
+              <div class="flex min-h-[48px] items-center justify-center rounded-xl bg-slate-200 px-4 font-semibold text-slate-900">✕ रद्द करें</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex min-h-[48px] flex-1 items-center rounded-xl border border-slate-300 px-3 text-sm text-slate-700">
+              Ramesh ko 500 udhar likh do
+            </div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 text-white">🎤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

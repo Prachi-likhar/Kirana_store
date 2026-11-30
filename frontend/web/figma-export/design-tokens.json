@@ -1,0 +1,44 @@
+{
+  "colors": {
+    "brand": {
+      "50": { "value": "#f0fdfa", "type": "color" },
+      "100": { "value": "#ccfbf1", "type": "color" },
+      "600": { "value": "#0d9488", "type": "color" },
+      "700": { "value": "#0f766e", "type": "color" },
+      "800": { "value": "#115e59", "type": "color" }
+    },
+    "neutral": {
+      "bg": { "value": "#f8fafc", "type": "color" },
+      "surface": { "value": "#ffffff", "type": "color" },
+      "border": { "value": "#e2e8f0", "type": "color" },
+      "textPrimary": { "value": "#0f172a", "type": "color" },
+      "textSecondary": { "value": "#64748b", "type": "color" }
+    },
+    "semantic": {
+      "positive": { "value": "#047857", "type": "color" },
+      "danger": { "value": "#dc2626", "type": "color" },
+      "warning": { "value": "#b45309", "type": "color" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": { "value": "Noto Sans Devanagari, Noto Sans, sans-serif", "type": "fontFamilies" }
+    },
+    "fontSize": {
+      "xs": { "value": "12px", "type": "fontSizes" },
+      "sm": { "value": "14px", "type": "fontSizes" },
+      "base": { "value": "16px", "type": "fontSizes" },
+      "lg": { "value": "18px", "type": "fontSizes" },
+      "2xl": { "value": "24px", "type": "fontSizes" }
+    }
+  },
+  "spacing": {
+    "touchTargetWeb": { "value": "48px", "type": "sizing" },
+    "touchTargetMobile": { "value": "56px", "type": "sizing" },
+    "cardPadding": { "value": "16px", "type": "spacing" }
+  },
+  "borderRadius": {
+    "button": { "value": "12px", "type": "borderRadius" },
+    "card": { "value": "16px", "type": "borderRadius" }
+  }
+}
