@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import pinoHttp from 'pino-http';
 import { env } from './config/env.js';
+import { db } from './db/knex.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { apiRateLimiter } from './middleware/rateLimit.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -41,11 +42,18 @@ export function createApp() {
   app.use(pinoHttp({ level: env.LOG_LEVEL }));
   app.use(apiRateLimiter);
 
-  app.get('/api/v1/health', (_req, res) => {
+  app.get('/api/v1/health', async (_req, res) => {
+    let dbStatus = 'ok';
+    try {
+      await db.raw('SELECT 1');
+    } catch (err) {
+      dbStatus = err.message;
+    }
     res.json({
       ok: true,
       data: {
         status: 'ok',
+        db: dbStatus,
         timestamp: new Date().toISOString(),
       },
     });
