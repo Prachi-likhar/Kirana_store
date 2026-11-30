@@ -27,7 +27,7 @@ services:
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        sync: false
+        value: https://kirinastore.vercel.app,http://localhost:5173
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
