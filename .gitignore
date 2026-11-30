@@ -10,6 +10,8 @@ node_modules/
 .env.development.local
 .env.test.local
 .env.production.local
+# Allow non-secret production env for Vercel build
+!frontend/web/.env.production
 credentials.json
 token.json
 
