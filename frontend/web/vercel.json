@@ -1,4 +1,9 @@
 {
+  "build": {
+    "env": {
+      "VITE_API_BASE_URL": "https://sme-voice-backend.onrender.com/api/v1"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",
