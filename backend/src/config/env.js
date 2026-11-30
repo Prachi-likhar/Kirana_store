@@ -11,6 +11,8 @@ const envSchema = z.object({
   CORS_ORIGINS: z.string().default('http://localhost:3000'),
   ANTHROPIC_API_KEY: z.string().optional().default(''),
   ANTHROPIC_MODEL: z.string().default('claude-sonnet-5-5'),
+  GEMINI_API_KEY: z.string().optional().default(''),
+  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
   STT_PROVIDER: z.enum(['whisper', 'cloud']).default('whisper'),
   WHISPER_URL: z.string().default('http://localhost:8000/v1/audio/transcriptions'),
   OPENAI_API_KEY: z.string().optional().default(''),

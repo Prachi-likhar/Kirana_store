@@ -110,7 +110,22 @@ export async function interpretCommand(ctx, { transcript, idempotencyKey, locale
   else if (isReadOnly) status = 'interpreted';
 
   const summaryText = resolvedOps
-    .map((o) => `${o.intent}${o.entities.productName ? ` (${o.entities.productName})` : ''}`)
+    .map((o) => {
+      const e = o.entities || {};
+      if (o.intent === 'add_product') {
+        return `Add Product: ${e.product || '?'} (${e.unit || 'pcs'}${e.amount ? `, ₹${e.amount}` : ''}${e.qty ? `, Stock: ${e.qty}` : ''})`;
+      }
+      if (o.intent === 'sale') {
+        return `Sale: ${e.qty || '?'} ${e.unit || ''} ${e.productName || e.product || '?'} (${e.paymentMode || 'cash'})`;
+      }
+      if (o.intent === 'stock_in') {
+        return `Stock In: ${e.qty || '?'} ${e.unit || ''} ${e.productName || e.product || '?'}`;
+      }
+      if (o.intent === 'khata_credit' || o.intent === 'khata_payment') {
+        return `${o.intent === 'khata_credit' ? 'Khata Credit' : 'Khata Payment'}: ${e.personName || e.person || '?'} ₹${e.amount || '?'}`;
+      }
+      return `${o.intent}${e.productName ? ` (${e.productName})` : ''}`;
+    })
     .join(', ');
 
   const spokenText = needsClarification

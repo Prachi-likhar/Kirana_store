@@ -16,30 +16,63 @@ function stripCodeFences(raw) {
 
 function buildSystemPrompt({ today, tz, businessType, catalogHints }) {
   return [
-    'You are an NLU parser for an Indian SME business assistant.',
+    'You are an intelligent NLU parser for an Indian SME business assistant.',
     `Business type: ${businessType}. Today: ${today} (${tz}).`,
+    'Your job is to extract structured actions from natural Hindi, Hinglish, or English speech. NEVER copy filler words ("mere shop mein", "add karo", "please", "rupaye ka") into product or person names — extract ONLY the clean, real product name (e.g. "Parle-G Biscuit", "Lux Soap", "Dolo 650") or person name.',
     'Output ONLY valid JSON matching: {"operations":[{"intent":string,"entities":{"product":string|null,"qty":number|string|null,"unit":string|null,"person":string|null,"amount":number|string|null,"date":string|null,"paymentMode":"cash"|"upi"|"credit"|null},"confidence":0..1,"ambiguities":[string]}]}',
     'Allowed intents: stock_in, sale, stock_query, add_product, khata_credit, khata_payment, supplier_payment, balance_query, expense_add, attendance_mark, salary_query, report_query, reorder_suggestion.',
     'Rules:',
-    '- Preserve product names, numbers, units, and relative dates ("aaj", "kal", "parso") verbatim; never invent DB IDs.',
-    '- Convert spoken Hindi/Hinglish numbers (ek=1, do=2, dedh=1.5, dhai=2.5, aadha=0.5, paanch=5) to numbers; if unsure add to ambiguities.',
+    '- For add_product: put clean product name in "product", unit (kg/gm/litre/pcs/packet/strip/box) in "unit", selling price in "amount" (number in rupees), and opening stock qty in "qty" if mentioned.',
+    '- Convert spoken Hindi/Hinglish numbers (ek=1, do=2, dedh=1.5, dhai=2.5, aadha=0.5, paanch=5, das=10, bees=20, pachas=50, sau=100) to digits.',
     '- Vague quantities ("kuch", "thoda", "bahut") -> qty: null and add ambiguity.',
+    '- Keep relative dates ("aaj", "kal", "parso") verbatim.',
     '- Support multiple operations in one sentence.',
-    `Catalog hints (names/aliases): ${JSON.stringify(catalogHints)}`,
+    `Catalog hints (existing names/aliases): ${JSON.stringify(catalogHints)}`,
   ].join('\n');
 }
 
-export async function interpretWithLlm({ transcript, locale, today, tz, businessType = 'general', catalogHints = {} }) {
-  if (!env.ANTHROPIC_API_KEY) {
-    if (env.NODE_ENV !== 'production') {
-      return llmInterpretationSchema.parse(interpretLocally(transcript));
+async function interpretWithGemini({ system, transcript, locale }) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+  let prompt = `${system}\n\nLocale: ${locale}\nTranscript: ${transcript}`;
+  let lastError = null;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.1,
+          },
+        }),
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text();
+        throw new Error(`Gemini API ${res.status}: ${errBody.slice(0, 200)}`);
+      }
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const parsedJson = JSON.parse(stripCodeFences(rawText));
+      return llmInterpretationSchema.parse(parsedJson);
+    } catch (err) {
+      lastError = err;
+      prompt = `${system}\n\nPrevious JSON was invalid (${err.message}). Return ONLY valid JSON for: ${transcript}`;
+    } finally {
+      clearTimeout(timer);
     }
-    throw new AppError('LLM_FAILED', 'ANTHROPIC_API_KEY is not configured', 502);
   }
+  throw lastError;
+}
 
+async function interpretWithAnthropic({ system, transcript, locale }) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: LLM_TIMEOUT_MS });
-  const system = buildSystemPrompt({ today, tz, businessType, catalogHints });
-
   let userMsg = `Locale: ${locale}\nTranscript: ${transcript}`;
   let lastError = null;
 
@@ -51,16 +84,43 @@ export async function interpretWithLlm({ transcript, locale, today, tz, business
         system,
         messages: [{ role: 'user', content: userMsg }],
       });
-
       const rawText = response.content?.[0]?.type === 'text' ? response.content[0].text : '';
       const parsedJson = JSON.parse(stripCodeFences(rawText));
-      const validated = llmInterpretationSchema.parse(parsedJson);
-      return validated;
+      return llmInterpretationSchema.parse(parsedJson);
     } catch (err) {
       lastError = err;
-      userMsg = `Previous output was invalid (${err.message}). Return ONLY valid JSON matching the schema for transcript: ${transcript}`;
+      userMsg = `Previous output was invalid (${err.message}). Return ONLY valid JSON for: ${transcript}`;
+    }
+  }
+  throw lastError;
+}
+
+export async function interpretWithLlm({ transcript, locale, today, tz, businessType = 'general', catalogHints = {} }) {
+  const system = buildSystemPrompt({ today, tz, businessType, catalogHints });
+
+  if (env.GEMINI_API_KEY) {
+    try {
+      return await interpretWithGemini({ system, transcript, locale });
+    } catch (err) {
+      if (env.NODE_ENV !== 'production') {
+        console.warn('Gemini NLU failed, falling back to local parser:', err.message);
+        return llmInterpretationSchema.parse(interpretLocally(transcript));
+      }
+      throw new AppError('LLM_FAILED', `Gemini NLU failed: ${err.message}`, 502);
     }
   }
 
-  throw new AppError('LLM_FAILED', `Failed to interpret voice command: ${lastError?.message}`, 502);
+  if (env.ANTHROPIC_API_KEY) {
+    try {
+      return await interpretWithAnthropic({ system, transcript, locale });
+    } catch (err) {
+      throw new AppError('LLM_FAILED', `Anthropic NLU failed: ${err.message}`, 502);
+    }
+  }
+
+  if (env.NODE_ENV !== 'production') {
+    return llmInterpretationSchema.parse(interpretLocally(transcript));
+  }
+
+  throw new AppError('LLM_FAILED', 'No LLM API key configured (GEMINI_API_KEY or ANTHROPIC_API_KEY)', 502);
 }
